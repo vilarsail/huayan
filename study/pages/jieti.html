@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>菩萨道阶梯 · 三贤十地</title>
+<style>
+:root{--ink:#0c1220;--ink2:#121a2e;--ink3:#182238;--gold:#c9a45c;--gold2:#ecd6a4;--gold-dim:#a98f54;
+--ivory:#f4eee0;--muted:#cfc6b2;--faint:#aaa18d;--line:rgba(201,164,92,.3);--line2:rgba(201,164,92,.52);
+--serif:"Noto Serif SC","Songti SC","STSong","STSongti-SC","SimSun",serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;background-color:var(--ink)}
+/* 金丝背景：两层 SVG 丝线，缓慢漂移 + 光泽呼吸；曲线偏边缘，阅读区留白 */
+body::before{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;opacity:.5;
+background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' fill='none'%3E%3Cdefs%3E%3CradialGradient id='r' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='.13'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1600' y2='1000' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='0'/%3E%3Cstop offset='.28' stop-color='%23dfbd74' stop-opacity='.38'/%3E%3Cstop offset='.5' stop-color='%23f8ecc6' stop-opacity='.85'/%3E%3Cstop offset='.72' stop-color='%23c9a45c' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='360' cy='840' rx='600' ry='330' fill='url(%23r)'/%3E%3Cellipse cx='1400' cy='130' rx='540' ry='300' fill='url(%23r)'/%3E%3Cpath d='M-60 960 C380 820 760 1040 1180 880 C1400 800 1540 860 1660 820' stroke='url(%23c)' stroke-width='1' opacity='.55'/%3E%3C/svg%3E") center/cover no-repeat;
+animation:silk-b 36s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;opacity:.6;
+background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='1000' x2='1600' y2='0' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='0'/%3E%3Cstop offset='.28' stop-color='%23dfbd74' stop-opacity='.38'/%3E%3Cstop offset='.5' stop-color='%23f8ecc6' stop-opacity='.85'/%3E%3Cstop offset='.72' stop-color='%23c9a45c' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1600' y2='1000' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='0'/%3E%3Cstop offset='.28' stop-color='%23dfbd74' stop-opacity='.38'/%3E%3Cstop offset='.5' stop-color='%23f8ecc6' stop-opacity='.85'/%3E%3Cstop offset='.72' stop-color='%23c9a45c' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-60 150 C260 40 560 260 900 150 C1180 60 1380 190 1660 110' stroke='url(%23a)' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M-60 178 C280 66 580 288 910 176 C1186 88 1386 216 1660 140' stroke='url(%23a)' stroke-width='6' opacity='.14'/%3E%3Cpath d='M-60 840 C300 700 520 960 860 800 C1150 670 1330 880 1660 700' stroke='url(%23b)' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M-60 868 C320 728 540 988 870 828 C1156 698 1336 906 1660 728' stroke='url(%23b)' stroke-width='6' opacity='.14'/%3E%3Cpath d='M1240 -40 C1330 220 1160 420 1320 640 C1430 800 1560 820 1620 1040' stroke='url(%23b)' stroke-width='1.1' opacity='.7'/%3E%3C/svg%3E") center/cover no-repeat;
+animation:silk-a 26s ease-in-out infinite alternate}
+@keyframes silk-a{0%{transform:translate3d(-2.2%,1.4%,0) rotate(-.7deg) scale(1.03);opacity:.46}100%{transform:translate3d(2.2%,-1.6%,0) rotate(.7deg) scale(1.08);opacity:.7}}
+@keyframes silk-b{0%{transform:translate3d(2%,1.1%,0) rotate(.6deg) scale(1.05);opacity:.4}100%{transform:translate3d(-2%,-1.2%,0) rotate(-.6deg) scale(1.02);opacity:.6}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+body{background:transparent;color:var(--ivory);font-family:var(--serif);line-height:1.9;font-size:17.5px}
+::selection{background:rgba(201,164,92,.35)}a{color:var(--gold2);text-decoration:none}a:hover{color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}section{padding:56px 0 20px}
+.sec-head{text-align:center;margin-bottom:34px}.sec-head .no{color:var(--gold);font-size:15.5px;letter-spacing:.5em;text-indent:.5em}
+.sec-head h2{font-size:26px;font-weight:600;letter-spacing:.12em;margin:8px 0 6px}.sec-head .sub{color:var(--muted);font-size:16.5px}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 0;width:280px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line2))}
+.rule::after{background:linear-gradient(90deg,var(--line2),transparent)}.rule .diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.tip-note{background:rgba(201,164,92,.06);border-left:2px solid var(--gold-dim);padding:10px 16px;font-size:16.5px;color:var(--muted);border-radius:0 6px 6px 0;margin:18px 0}
+details.fold{border:1px solid var(--line);border-radius:8px;background:var(--ink2);margin-top:10px}
+details.fold summary{cursor:pointer;padding:11px 16px;font-size:16.5px;color:var(--gold2);list-style:none;display:flex;align-items:center;gap:8px}
+details.fold summary::before{content:"◈";font-size:14.5px;color:var(--gold-dim)}details.fold summary:hover{color:#fff}
+details.fold .body{padding:4px 18px 16px;color:var(--muted);font-size:16.5px;border-top:1px dashed var(--line)}
+details.fold .body p{margin:8px 0}details.fold .body b{color:var(--ivory);font-weight:600}
+.hero{position:relative;text-align:center;padding:92px 20px 60px;overflow:hidden;
+background:radial-gradient(1100px 460px at 50% -80px,rgba(201,164,92,.10),transparent 60%),radial-gradient(760px 380px at 88% 22%,rgba(109,179,161,.06),transparent 60%)}
+.hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold2);opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.7}}
+.hero .ornament{color:var(--gold);font-size:19px;letter-spacing:.55em;text-indent:.55em;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);font-weight:700;letter-spacing:.16em}.hero h1 span{color:var(--gold2)}
+.hero .meta{margin-top:14px;color:var(--muted);font-size:16.5px;letter-spacing:.18em}
+.hero .lead{max-width:640px;margin:24px auto 0;color:var(--muted);font-size:17px}.hero .lead b{color:var(--ivory);font-weight:600}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero .cta a{padding:11px 26px;border:1px solid var(--line2);border-radius:999px;font-size:16.5px;color:var(--gold2);letter-spacing:.1em;transition:.25s}
+.hero .cta a.primary{background:linear-gradient(135deg,rgba(201,164,92,.20),rgba(201,164,92,.08));border-color:var(--gold)}
+.hero .cta a:hover{color:#fff;border-color:var(--gold);transform:translateY(-1px)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{border:1px solid var(--line);border-radius:10px;background:var(--ink2);padding:14px 12px;cursor:pointer;transition:.2s;text-align:center}
+.step .sn{font-size:14.5px;color:var(--gold);letter-spacing:.15em}.step h4{font-size:17.5px;margin:4px 0}
+.step:hover,.step.on{border-color:var(--gold);background:var(--ink3);transform:translateY(-2px)}
+#stepDetail{margin-top:14px;border:1px dashed var(--line2);border-radius:10px;padding:12px 18px;font-size:16.5px;color:var(--muted);min-height:64px}
+#stepDetail b{color:var(--gold2)}
+#pins{position:relative;padding-left:68px}
+#pins::before{content:"";position:absolute;left:30px;top:10px;bottom:10px;width:1px;background:linear-gradient(0deg,transparent,var(--line2) 5%,var(--line2) 95%,transparent)}
+.pinsec{position:relative;margin:34px 0 10px;border:1px solid var(--line);border-radius:14px;background:var(--ink2);overflow:visible}
+.pinsec .pno{position:absolute;left:-54px;top:18px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gold2);z-index:1}
+.pinsec.t2{margin-left:4%}.pinsec.t3{margin-left:8%}.pinsec.t4{margin-left:12%}
+@media(max-width:760px){.pinsec.t2,.pinsec.t3,.pinsec.t4{margin-left:0}#pins{padding-left:0}#pins::before{display:none}.pinsec .pno{position:static;display:inline-flex;margin-right:6px;vertical-align:middle}}
+.pinhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:16px 22px;border-bottom:1px solid var(--line)}
+.pinhead .pnm{font-size:19px;font-weight:600;color:var(--gold2)}
+.pinhead .pinfo{font-size:15.5px;color:var(--faint)}
+.pinhead .pj{margin-left:auto;font-size:15px;color:var(--gold)}
+.pindesc{padding:10px 22px 4px;font-size:16.5px;color:var(--muted)}
+.jie{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;padding:12px 22px 20px}
+.jitem{border:1px solid var(--line);border-radius:10px;background:var(--ink);padding:10px 14px;cursor:default;transition:.2s;position:relative}
+.jitem .jn{font-size:14.5px;color:var(--gold-dim)}
+.jitem .jm{font-size:17px;color:var(--ivory)}
+.jitem.hasnote{cursor:pointer}
+.jitem.hasnote:hover,.jitem.open{border-color:var(--gold);background:var(--ink3)}
+.jitem .jd{display:none;font-size:15px;color:var(--muted);margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.jitem.open .jd{display:block}
+.pos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.pos{grid-template-columns:1fr}}
+.pcard{border:1px solid var(--line);border-radius:12px;background:var(--ink2);padding:22px}
+.pcard h3{font-size:18px;color:var(--gold2);margin-bottom:8px}.pcard p{font-size:16.5px;color:var(--muted);margin:6px 0}.pcard b{color:var(--ivory);font-weight:600}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);font-size:15.5px;text-align:center}footer p{margin:6px 0}
+.topnav{position:fixed;right:18px;bottom:18px;z-index:50}.topnav a{width:38px;height:38px;border-radius:50%;background:var(--ink2);border:1px solid var(--line2);color:var(--gold2);display:flex;align-items:center;justify-content:center;transition:.2s}.topnav a:hover{color:#fff;border-color:var(--gold)}
+
+
+.pinbody{padding:2px 22px 14px;border-bottom:1px dashed var(--line)}
+.pinbody p{font-size:16.5px;color:var(--muted);margin:7px 0;line-height:1.95}
+.pinbody p b{color:var(--gold2);font-weight:600}
+
+/* ---------- 侧边导航（跨页） ---------- */
+.sidenav{position:fixed;left:0;top:0;bottom:0;width:228px;z-index:60;background:linear-gradient(180deg,var(--ink2),var(--ink) 70%);border-right:1px solid var(--line);padding:22px 14px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.sidenav::-webkit-scrollbar{width:4px}
+.sidenav::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px}
+.sn-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 16px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.sn-brand .sn-mark{width:34px;height:34px;border:1px solid var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:17.5px;flex-shrink:0}
+.sn-brand b{display:block;font-size:17.5px;letter-spacing:.18em;color:var(--ivory);font-weight:600}
+.sn-brand small{display:block;font-size:13.5px;letter-spacing:.22em;color:var(--faint);margin-top:1px}
+.sn-sub{font-size:13.5px;letter-spacing:.3em;color:var(--gold-dim);padding:16px 8px 6px}
+.sn-item{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:6px;font-size:15.5px;color:var(--muted);border-left:2px solid transparent;line-height:1.6;transition:.18s}
+.sn-item:hover{color:var(--ivory);background:rgba(201,164,92,.06)}
+.sn-item.on{color:var(--gold2);background:rgba(201,164,92,.09);border-left-color:var(--gold)}
+.sn-glyph{font-size:15px;color:var(--gold-dim);flex-shrink:0;width:14px;text-align:center}
+.sn-item:hover .sn-glyph,.sn-item.on .sn-glyph{color:var(--gold2)}
+.sn-foot{margin-top:auto;padding:16px 8px 0;font-size:13.5px;color:var(--faint);letter-spacing:.08em;line-height:1.8;border-top:1px solid var(--line)}
+/* 一级页面 + 二级小节 */
+.sn-group{display:flex;flex-direction:column}
+.sn-ghead{display:flex;align-items:center;gap:2px}
+.sn-glink{flex:1;display:flex;align-items:center;gap:9px;min-width:0;padding:7px 9px;border-radius:6px;border-left:2px solid transparent;color:var(--ivory);font-size:15.5px;letter-spacing:.08em;line-height:1.6;transition:.18s}
+.sn-glink:hover{background:rgba(201,164,92,.07);color:var(--gold2)}
+.sn-glink .sn-gt{letter-spacing:.14em}
+.sn-caret{flex-shrink:0;width:26px;height:26px;margin-right:2px;border:0;border-radius:50%;background:none;color:var(--gold-dim);font-size:12.5px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .22s}
+.sn-caret:hover{color:var(--gold2);background:rgba(201,164,92,.1)}
+.sn-group.open>.sn-ghead .sn-caret{transform:rotate(180deg);color:var(--gold)}
+.sn-group.on>.sn-ghead .sn-glink{color:var(--gold2);border-left-color:var(--gold);background:rgba(201,164,92,.09)}
+.sn-children{display:none;flex-direction:column;gap:1px;margin:3px 0 5px 10px;padding-left:9px;border-left:1px solid var(--line)}
+.sn-group.open>.sn-children{display:flex}
+.sn-toggle{display:none;position:fixed;left:12px;top:12px;z-index:75;width:42px;height:42px;border-radius:50%;background:var(--ink2);border:1px solid var(--line2);color:var(--gold2);font-size:18.5px;cursor:pointer;align-items:center;justify-content:center;transition:.2s}
+.sn-toggle:hover{border-color:var(--gold);color:#fff}
+.sn-mask{display:none;position:fixed;inset:0;z-index:55;background:rgba(5,8,15,.62)}
+@media(min-width:1100px){body{padding-left:228px}.sn-mask{display:none!important}}
+@media(max-width:1099px){
+  .sidenav{width:min(78vw,260px);transform:translateX(-102%);transition:transform .28s ease;box-shadow:14px 0 40px rgba(0,0,0,.45);padding-top:64px}
+  .sidenav.open{transform:none}
+  .sn-toggle{display:flex}
+  .sn-mask.open{display:block}
+  body.nav-open{overflow:hidden}
+}
+
+/* ---------- 专题学习页快捷条 ---------- */
+.pagebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:22px}
+.pagebar .pb-label{font-size:14.5px;letter-spacing:.28em;color:var(--faint);margin-right:4px}
+.pagebar a{font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 13px;line-height:1.7;transition:.2s;white-space:nowrap}
+.pagebar a:hover{color:var(--ivory);border-color:var(--line2)}
+.pagebar a.on{color:var(--gold2);border-color:var(--gold);background:rgba(201,164,92,.10)}
+@media(max-width:760px){.pagebar .pb-label{display:none}.pagebar{gap:6px;margin-top:16px}.pagebar a{font-size:15px;padding:4px 11px}}
+</style>
+</head>
+<body id="top">
+<button class="sn-toggle" id="snToggle" aria-label="打开侧边导航" aria-expanded="false">☰</button>
+<div class="sn-mask" id="snMask"></div>
+<aside class="sidenav" id="sideNav" aria-label="全页导航">
+  <div class="sn-brand"><span class="sn-mark">華</span><div><b>华严</b><small>全经地图</small></div></div>
+  <div class="sn-group" data-page="index">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="../index.html"><span class="sn-glyph">圖</span><span class="sn-gt">全经地图</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「全经地图」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="../index.html"><span class="sn-no">1</span>卷首</a>
+      <a class="sn-item" href="../index.html#intro"><span class="sn-no">2</span>先看一眼地图</a>
+      <a class="sn-item" href="../index.html#hui"><span class="sn-no">3</span>九会升处</a>
+      <a class="sn-item" href="../index.html#stages"><span class="sn-no">4</span>位阶梯</a>
+      <a class="sn-item" href="../index.html#map"><span class="sn-no">5</span>八十卷全景</a>
+      <a class="sn-item" href="../index.html#modes"><span class="sn-no">6</span>四种读法</a>
+      <a class="sn-item" href="../index.html#routes"><span class="sn-no">7</span>从哪里开始读</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="jingxing">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="jingxing.html"><span class="sn-glyph">願</span><span class="sn-gt">净行品一百四十一愿</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「净行品一百四十一愿」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="jingxing.html#ask"><span class="sn-no">1</span>一百一十问，四字答</a>
+      <a class="sn-item" href="jingxing.html#anatomy"><span class="sn-no">2</span>一愿的解剖</a>
+      <a class="sn-item" href="jingxing.html#wishes"><span class="sn-no">3</span>一百四十一愿全文</a>
+      <a class="sn-item" href="jingxing.html#more"><span class="sn-no">4</span>接着读什么</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="shancai">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="shancai.html"><span class="sn-glyph">參</span><span class="sn-gt">善财五十三参</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「善财五十三参」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="shancai.html#before"><span class="sn-no">1</span>旅程开始之前</a>
+      <a class="sn-item" href="shancai.html#pattern"><span class="sn-no">2</span>五步模板</a>
+      <a class="sn-item" href="shancai.html#journey"><span class="sn-no">3</span>旅程图</a>
+      <a class="sn-item" href="shancai.html#stories"><span class="sn-no">4</span>本生套盒</a>
+      <a class="sn-item" href="shancai.html#colophon"><span class="sn-no">5</span>版本说明</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="shengzhong">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="shengzhong.html"><span class="sn-glyph">衆</span><span class="sn-gt">世主妙严圣众</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「世主妙严圣众」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="shengzhong.html#howto"><span class="sn-no">1</span>名录体读法</a>
+      <a class="sn-item" href="shengzhong.html#list"><span class="sn-no">2</span>圣众名录四十类</a>
+      <a class="sn-item" href="shengzhong.html#next"><span class="sn-no">3</span>读卷一，然后呢</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="huazang">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="huazang.html"><span class="sn-glyph">藏</span><span class="sn-gt">华藏世界地图</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「华藏世界地图」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="huazang.html#core"><span class="sn-no">1</span>从风轮说起</a>
+      <a class="sn-item" href="huazang.html#stack"><span class="sn-no">2</span>二十重世界</a>
+      <a class="sn-item" href="huazang.html#seas"><span class="sn-no">3</span>十方海网</a>
+    </div>
+  </div>
+  <div class="sn-group open on" data-page="jieti">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="jieti.html"><span class="sn-glyph">階</span><span class="sn-gt">菩萨道阶梯</span></a>
+      <button class="sn-caret" type="button" aria-expanded="true" aria-label="展开「菩萨道阶梯」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="#template"><span class="sn-no">1</span>六步模板</a>
+      <a class="sn-item" href="#ladder"><span class="sn-no">2</span>四十阶全景</a>
+      <a class="sn-item" href="#same"><span class="sn-no">3</span>同构的卷怎么读</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="shidi">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="shidi.html"><span class="sn-glyph">地</span><span class="sn-gt">十地品精读</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「十地品精读」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="shidi.html#drama"><span class="sn-no">1</span>三请三默</a>
+      <a class="sn-item" href="shidi.html#ten"><span class="sn-no">2</span>十地精读</a>
+      <a class="sn-item" href="shidi.html#close"><span class="sn-no">3</span>三重譬喻收束</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="wenming">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="wenming.html"><span class="sn-glyph">問</span><span class="sn-gt">问明品九问</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「问明品九问」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="wenming.html#nine"><span class="sn-no">1</span>九问总览</a>
+      <a class="sn-item" href="wenming.html#dialogue"><span class="sn-no">2</span>九番问答</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="chuxian">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="chuxian.html"><span class="sn-glyph">現</span><span class="sn-gt">如来出现喻林</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「如来出现喻林」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="chuxian.html#how"><span class="sn-no">1</span>怎样问，怎样答</a>
+      <a class="sn-item" href="chuxian.html#forest"><span class="sn-no">2</span>四十喻喻林</a>
+      <a class="sn-item" href="chuxian.html#spotlight"><span class="sn-no">3</span>微尘内的经卷</a>
+      <a class="sn-item" href="chuxian.html#five"><span class="sn-no">4</span>五重问答收束</a>
+    </div>
+  </div>
+  <div class="sn-foot">八十卷 · 七处九会<br>当前：菩萨道阶梯</div>
+</aside>
+
+<div class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="ornament">❖ 住 行 向 地 ❖</div>
+  <h1>菩萨道阶梯<span>三贤十地</span></h1>
+  <div class="meta">卷十六至三十九 · 须弥山·夜摩·兜率·他化自在四会 · 二十四卷骨干</div>
+  <p class="lead">《华严经》的中段是一条<b>四十级的台阶</b>：十住、十行、十回向、十地。<br>
+  佛每升一处天宫，就讲一组阶位——<b>说法处的上升，就是菩萨道的上升</b>。<br>
+  这二十四卷（含升处、偈赞、梵行等）共享同一个叙事流程。本页给你两把钥匙：<b>六步模板</b>与<b>四十阶全景</b>。</p>
+  <div class="cta">
+    <a class="primary" href="#template">六步模板</a>
+    <a href="#ladder">四十阶全景</a>
+    <a href="../index.html">← 全经地图</a>
+  </div>
+  <div class="pagebar" aria-label="专题学习页"><span class="pb-label">专题学习页</span><a href="jingxing.html">净行品</a><a href="shancai.html">五十三参</a><a href="shengzhong.html">世主妙严</a><a href="huazang.html">华藏世界</a><a class="on" href="jieti.html" aria-current="page">菩萨道阶梯</a><a href="shidi.html">十地品</a><a href="wenming.html">问明品</a><a href="chuxian.html">如来出现</a></div>
+</div>
+
+<section id="template">
+  <div class="wrap">
+    <div class="sec-head"><div class="no">壹</div><h2>六步模板 · 同一个流程讲了二十四卷</h2>
+      <div class="sub">从十住品到十地品，几乎每一品都按这六步展开——点击查看每一步</div><div class="rule"><i class="diamond"></i></div></div>
+    <div class="steps" id="steps"></div>
+    <div id="stepDetail">认出模板后，读阶位品就从「不知何时是个头」变成「可预判的旅程」——你随时知道流程走到哪一步，也就知道重点永远在第⑤步。</div>
+    <div class="tip-note">模板的含义：<b>入定与放光是「印证」</b>——说法者必先入定、得佛放光加持，表明法不从他口出，而从定中出；<b>重颂是复述兼深化</b>，不是新内容，初读可先跳过、回头对照长行看。</div>
+    <details class="fold"><summary>零基础 · 「住、行、回向、地」分别是什么？贤位与圣位怎么分？</summary>
+      <div class="body">
+        <p><b>十住</b>：心安住于真理。发心住（初发菩提心）到灌顶住（堪承法王位），是菩萨道的「定居」阶段。</p>
+        <p><b>十行</b>：由住起行，欢喜行到真实行，以布施利生等十种行为饶益众生。</p>
+        <p><b>十回向</b>：把一切善根「回」向众生与菩提——不据为己有。经中为此讲了整整十一卷，含大量施身本生。</p>
+        <p><b>十地</b>：入圣位的十阶，欢喜地（初生佛家）到法云地（受职灌顶）。传统判位：住、行、回向为「三贤」（仍是贤人），登欢喜地才入「圣位」。</p>
+        <p><b>放在整条道上</b>：十信 → 十住 → 十行 → 十回向（以上三贤）→ 十地（十圣）→ 等觉 → 妙觉。本页四十阶是这条道的骨干；十信是入门前的信心位，等觉、妙觉是果位。</p>
+        <p><b>不是四十次考试</b>：阶位不是攒积分，而是同一件事越做越深——发心、安住、起行、回向、证真。读的时候关心「这一阶在破什么、成什么」，比记住名次更重要。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="ladder">
+  <div class="wrap">
+    <div class="sec-head"><div class="no">贰</div><h2>四十阶 · 全景阶梯</h2>
+      <div class="sub">阶名皆录自经文原文 · 四十阶均可点击展开要义</div><div class="rule"><i class="diamond"></i></div></div>
+    <div id="pins"></div>
+    <div class="tip-note">四组阶位正好对应四次「升天」说法：<b>须弥山顶说十住、夜摩天说十行、兜率天说十回向、他化自在天说十地</b>——
+    处所升到欲界顶，菩萨道也登到因位顶。之后（卷四十起）佛重回人间普光明殿说等觉与佛果：升而后返，教法落地。</div>
+  </div>
+</section>
+
+<section id="same">
+  <div class="wrap">
+    <div class="sec-head"><div class="no">叁</div><h2>同构的卷怎么读</h2>
+      <div class="sub">十回向十一卷、离世间两百问的应对法</div><div class="rule"><i class="diamond"></i></div></div>
+    <div class="pos">
+      <div class="pcard">
+        <h3>十回向品：十一卷一个模板</h3>
+        <p>每一回向一卷上下，内部结构相同：<b>回向名 → 修行相（含本生故事）→ 所离相 → 所回向 → 重颂</b>。读法：精读第一卷（卷二十三），拿到模板后，其余各卷抓「本生故事」（卷二十六至二十八的施身救人事迹最动人）与每卷的「平等」句即可。</p>
+      </div>
+      <div class="pcard">
+        <h3>枚举体的通用策略</h3>
+        <p>「十法」类枚举（如离世间品普慧问二百、佛不思议品十种×二十一组）：<b>读每条的头两字，扫出骨架</b>；把长串列表当作「目录」而非「课文」；留意每组末尾的收束句（「是为菩萨住十法」）作为段落标记。疲劳时切换到 <a href="jingxing.html">净行品</a> 这类偈颂体换气，再回来。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="font-size:16.5px;color:var(--gold2)">升处即升阶 · 教法升天，修行落地</p>
+    <p><a href="../index.html">← 全经地图</a> · <a href="jingxing.html">净行品</a> · <a href="shancai.html">五十三参</a> · <a href="shengzhong.html">圣众云集</a></p>
+    <p>四十阶名均核对自《大方广佛华严经》原文（卷十六、十九、二十三、三十四）；十地各阶要义据各卷导读。本页为总览，十地品另有<a href="shidi.html">精读页</a>。</p>
+  </div>
+</footer>
+<div class="topnav"><a href="#top" title="回到顶部">↑</a></div>
+<script>
+const DATA = {"pins":[{"name":"十住品","hui":"第三会","place":"须弥山顶","juan":[16,18],"desc":"心安住于真理：十住是第三会的核心，同会续说《梵行品》《初发心功德品》《明法品》，回答「发心之后如何安住」。","list":[{"n":"发心住","d":"初发大菩提心，于佛法信解决定。十住从这一念发心开始，不是先有能力才发心。"},{"n":"治地住","d":"净治心地如整治田地：先除悭嫉等心垢，令善根得以生长。"},{"n":"修行住","d":"依净治后的心地起真实行，常修正念正知，不令心染世法。"},{"n":"生贵住","d":"生于如来种姓中，如太子生于王家，种性尊贵，不退佛家。"},{"n":"具足方便住","d":"具足教化众生的方便，能随根器示现，令众生入佛知见。"},{"n":"正心住","d":"心住正理，闻赞闻毁皆不动摇，不随外境转。"},{"n":"不退住","d":"于菩提道得不退转，决定趣向，无有疑悔。"},{"n":"童真住","d":"纯真无染如童子，得十身灵相，示现自在。"},{"n":"王子住","d":"作法王子，能荷担佛家业，行佛事而无过失。"},{"n":"灌顶住","d":"受十方诸佛灌顶，如太子受职，堪任法王之位。"}],"explain":[{"h":"品名","t":"「住」是心有所安住而不动。十住＝从初发心到堪受灌顶的十个安住处，重点在信解与安住，尚属贤位。"},{"h":"位置","t":"第三会须弥山顶，法慧菩萨承佛威神而说。同会还有《梵行品》《初发心功德品》《明法品》，合起来讲「发心之后如何安住」。"},{"h":"核心","t":"起点是发心住，终点是灌顶住：先发菩提心，再净治心地、起行、生佛家，最后受佛灌顶。十住说明位次不是能力晋升，而是「发心—安住—成熟—受职」的过程。"},{"h":"怎么读","t":"把每一住当作「心的一种安住方式」，抓经中「以何为住」的句子；不必先背十名，先抓住发心住与灌顶住两端，中间八住是展开。"}]},{"name":"十行品","hui":"第四会","place":"夜摩天宫","juan":[19,21],"desc":"由住起行：十行配十波罗蜜，同会《十无尽藏品》续讲菩萨十种无尽藏，把安住的心变成利他的行动。","list":[{"n":"欢喜行","d":"以布施令众生欢喜，檀波罗蜜圆满；先学给出去。"},{"n":"饶益行","d":"持戒不恼害众生，以尸波罗蜜饶益一切。"},{"n":"无违逆行","d":"修忍辱，于违逆境无违无逆；忍不是压抑，是不与境对抗。"},{"n":"无屈桡行","d":"以毗梨耶波罗蜜精进勇悍，遇难无屈无挠。"},{"n":"无痴乱行","d":"修禅定，心不痴不乱；以定摄散。"},{"n":"善现行","d":"般若照见诸法，善巧示现而不取相。"},{"n":"无著行","d":"以方便度生而心无所著；作而无作。"},{"n":"难得行","d":"发大愿，难行能行、难得能得；愿力把修行推向究竟。"},{"n":"善法行","d":"成就法力，护持善法、摧伏魔怨。"},{"n":"真实行","d":"得真实智，如实知见，究竟不退；十行的收束。"}],"explain":[{"h":"品名","t":"「行」是由安住而起的行动。十行＝十种利他之行，正好配十波罗蜜：欢喜行（施）、饶益行（戒）、无违逆行（忍）、无屈桡行（精进）、无痴乱行（定）、善现行（般若）、无著行（方便）、难得行（愿）、善法行（力）、真实行（智）。"},{"h":"位置","t":"第四会夜摩天宫，功德林菩萨说。同会《十无尽藏品》讲菩萨十种无尽藏（信、戒、惭、愧、闻、施、慧、念、持、辩）；会中偈赞的「心如工画师」为十行提供万法唯心的理观。"},{"h":"核心","t":"十住重「心住」，十行重「事行」。每一行都以众生为对象，把内证转成可见的付出；名相里的「无违逆」「无屈桡」「无痴乱」都是从最难处立名。"},{"h":"怎么读","t":"按十度一条条对照读，抓每行的「所对众生、所修法、所成德」。十行比十住具体得多，可以当作一份行动清单，而不是抽象阶位表。"}]},{"name":"十回向品","hui":"第五会","place":"兜率天宫","juan":[23,33],"desc":"回自向他：全经最长的位阶品，十一卷中穿插大量布施本生。","list":[{"n":"救护一切众生离众生相回向","d":"救护一切众生，同时观众生相不可得——悲济与般若同运，救而不著救相。"},{"n":"不坏回向","d":"所修善根如金刚不坏，回向三宝、众生与菩提，令善根不失。"},{"n":"等一切诸佛回向","d":"以一切佛所行为学处，将善根回向佛智，愿与佛等。"},{"n":"至一切处回向","d":"令善根遍至一切处、一切众生，无有遗余。"},{"n":"无尽功德藏回向","d":"回向无尽功德藏，使一善根出生无尽善，重重无尽。"},{"n":"入一切平等善根回向","d":"入平等善根，观众生与佛无二，回向无差别法。"},{"n":"等随顺一切众生回向","d":"随顺众生根性而回向，不舍一众生，也不强同一法。"},{"n":"真如相回向","d":"回向真如实际，能回、所回皆寂；这是回向的理体。"},{"n":"无缚无著解脱回向","d":"回向解脱，于善根不缚不著，转成自在。"},{"n":"入法界无量回向","d":"回向法界，量等虚空，周遍无尽；十回向的总结。"}],"explain":[{"h":"品名","t":"「回向」是回转自己的善根，向众生、向菩提、向实际。十回向是三贤（住、行、向）的最后一组：修到这里，重点不再是「我得到什么」，而是「把所得给出去」。"},{"h":"位置","t":"第五会兜率天宫，金刚幢菩萨说。本品在卷二十三至三十三，共十一卷，是全经最长的位阶品；卷二十二为升兜率天宫，卷二十三先出偈赞，随即进入本品。"},{"h":"结构","t":"每一回向大致按「回向名→修行相（多含本生）→所离相→所回向→重颂」展开。十一卷里有大量施身、施眼、施国城妻子的本生，用极端布施来训练「不为自己留」。"},{"h":"怎么读","t":"不要逐句啃十一卷。先读第一回向与第八真如相回向，抓住三问：回向给谁、回向到何处、回向时心是否有所著。其余各卷抓本生故事与每卷的「平等」句。"}]},{"name":"十地品","hui":"第六会","place":"他化自在天宫","juan":[34,39],"desc":"入圣位：三请三默之后，金刚藏菩萨开讲；欢喜地到法云地，菩萨道的心脏。","list":[{"n":"欢喜地","d":"初入圣位，生于佛家；布施波罗蜜圆满，见佛刹如亲见。"},{"n":"离垢地","d":"持戒清净：十善业道究竟，性离瞋恼。"},{"n":"发光地","d":"禅定发光：四禅八定、得天眼等五神通，闻法总持。"},{"n":"焰慧地","d":"智慧如焰：修三十七道品，烧烦恼薪。"},{"n":"难胜地","d":"世出世间真俗相济：善知谛理，兼习世间技艺医方，难度最大故名难胜。"},{"n":"现前地","d":"般若现前：三度观察十二因缘，入三解脱门。"},{"n":"远行地","d":"方便至远：「虽…而…」十对，无为而有为，动寂无碍。"},{"n":"不动地","d":"无生法忍成就：一切相不动；诸佛亲来劝发，得十自在。"},{"n":"善慧地","d":"得四无碍辩，作大法师，一音演法随机各解。"},{"n":"法云地","d":"法身如云含众功德水：受职灌顶，如太子登位；三重譬喻收束十地。"}],"explain":[{"h":"品名","t":"「地」是圣位，如大地能持、能生、能载。十地是因位之顶：登欢喜地才从三贤入十圣，法云地之后便入等觉、妙觉。"},{"h":"位置","t":"第六会他化自在天宫，金刚藏菩萨说。大众三请、金刚藏三默，显示此法深重；十地各配一度，是菩萨道的心脏。"},{"h":"核心","t":"每一地都是「证一分真如、断一分无明、成一分支分」。从欢喜地初生佛家，到法云地受职灌顶，十地名相同时也是十种证的相貌。"},{"h":"怎么读","t":"与《十地品精读》页配合：每地先看「何名、以何为相、以何为果」，再回头看长行中的修行相。本页各阶要义只是索引，真正细读交给精读页。"}]}]};
+function ensureVisible(el){const r=el.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight-8)el.scrollIntoView({behavior:"smooth",block:"center"});}
+
+(()=>{const s=document.getElementById("stars");for(let i=0;i<40;i++){const d=document.createElement("i");
+d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=(Math.random()*4)+"s";s.appendChild(d);}})();
+const STEPS=[
+ {n:"①",t:"升处",d:"佛「不离菩提树下」而升天宫——身在此处，境界遍在。每次升处都是新一品阶位的开始。"},
+ {n:"②",t:"请法",d:"十地品由解脱月菩萨代表大众三请；其余阶位品多由说法者承佛力直说，不一定有独立请法者。请法这一环的作用，是点出当品主题并把说法仪式化。"},
+ {n:"③",t:"入定",d:"说者进入三昧（如「菩萨无量方便三昧」）。法从定中出，不从想中生——这是华严的说法观。"},
+ {n:"④",t:"放光",d:"诸佛放光加持、同名菩萨从十方云集印证：此法十方诸佛同说。"},
+ {n:"⑤",t:"说十法",d:"正文：这一阶位的十种行相。每一阶都以「十」为单位展开——这是全书的计数美学。"},
+ {n:"⑥",t:"重颂",d:"以偈颂复述并深化长行。初读可略，回看时与长行对照，常能补出长行未说透的意象。"}
+];
+const stepsEl=document.getElementById("steps"),stepDetail=document.getElementById("stepDetail");
+STEPS.forEach(s0=>{const d=document.createElement("div");d.className="step";
+d.innerHTML=`<div class="sn">第${s0.n}步</div><h4>${s0.t}</h4>`;
+d.addEventListener("click",()=>{document.querySelectorAll(".step").forEach(x=>x.classList.remove("on"));d.classList.add("on");
+stepDetail.innerHTML=`<b>${s0.t}</b> —— ${s0.d}`;
+        ensureVisible(stepDetail);});stepsEl.appendChild(d);});
+const pinsEl=document.getElementById("pins");
+DATA.pins.forEach((p,pi)=>{
+  const sec=document.createElement("div");sec.className="pinsec t"+(pi+1);
+  const ex=(p.explain||[]).map(x=>`<p><b>${x.h}：</b>${x.t}</p>`).join("");
+  sec.innerHTML=`<span class="pno">${["壹","贰","叁","肆"][pi]||pi+1}</span><div class="pinhead"><span class="pnm">${p.name}</span><span class="pinfo">${p.hui} · ${p.place}</span><span class="pj">卷${p.juan[0]}–${p.juan[1]}</span></div>
+    <div class="pindesc">${p.desc}</div>${ex?`<div class="pinbody">${ex}</div>`:""}`;
+  const grid=document.createElement("div");grid.className="jie";
+  p.list.forEach((it,i)=>{
+    const el=document.createElement("div");el.className="jitem"+(it.d?" hasnote":"");
+    el.innerHTML=`<div class="jn">第${i+1}</div><div class="jm">${it.n}</div>${it.d?`<div class="jd">${it.d}</div>`:""}`;
+    if(it.d)el.addEventListener("click",()=>el.classList.toggle("open"));
+    grid.appendChild(el);
+  });
+  sec.appendChild(grid);pinsEl.appendChild(sec);
+});
+
+/* 侧边导航：一级页面的小节展开收起 */
+document.querySelectorAll(".sn-caret").forEach(c=>{
+  c.addEventListener("click",()=>{
+    const g=c.closest(".sn-group"), open=g.classList.toggle("open");
+    c.setAttribute("aria-expanded",open?"true":"false");
+  });
+});
+/* 侧边导航：移动端抽屉 */
+(()=>{
+  const nav=document.getElementById("sideNav"), mask=document.getElementById("snMask"), toggle=document.getElementById("snToggle");
+  if(!nav||!mask||!toggle) return;
+  function setOpen(open){
+    nav.classList.toggle("open",open);
+    mask.classList.toggle("open",open);
+    document.body.classList.toggle("nav-open",open);
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+  }
+  toggle.addEventListener("click",()=>setOpen(!nav.classList.contains("open")));
+  mask.addEventListener("click",()=>setOpen(false));
+  nav.addEventListener("click",e=>{ if(e.target.closest("a")) setOpen(false); });
+  addEventListener("keydown",e=>{ if(e.key==="Escape") setOpen(false); });
+})();
+</script>
+</body>
+</html>

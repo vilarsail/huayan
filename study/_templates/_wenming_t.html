@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>问明品 · 文殊九问</title>
+<style>
+:root{--ink:#0c1220;--ink2:#121a2e;--ink3:#182238;--gold:#c9a45c;--gold2:#ecd6a4;--gold-dim:#a98f54;
+--ivory:#f4eee0;--muted:#cfc6b2;--faint:#aaa18d;--line:rgba(201,164,92,.3);--line2:rgba(201,164,92,.52);
+--blue:#6ea3cc;--serif:"Noto Serif SC","Songti SC","STSong","STSongti-SC","SimSun",serif}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;background-color:var(--ink)}
+/* 金丝背景：两层 SVG 丝线，缓慢漂移 + 光泽呼吸；曲线偏边缘，阅读区留白 */
+body::before{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;opacity:.5;
+background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' fill='none'%3E%3Cdefs%3E%3CradialGradient id='r' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='.13'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='c' x1='0' y1='0' x2='1600' y2='1000' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='0'/%3E%3Cstop offset='.28' stop-color='%23dfbd74' stop-opacity='.38'/%3E%3Cstop offset='.5' stop-color='%23f8ecc6' stop-opacity='.85'/%3E%3Cstop offset='.72' stop-color='%23c9a45c' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='360' cy='840' rx='600' ry='330' fill='url(%23r)'/%3E%3Cellipse cx='1400' cy='130' rx='540' ry='300' fill='url(%23r)'/%3E%3Cpath d='M-60 960 C380 820 760 1040 1180 880 C1400 800 1540 860 1660 820' stroke='url(%23c)' stroke-width='1' opacity='.55'/%3E%3C/svg%3E") center/cover no-repeat;
+animation:silk-b 36s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:-14%;z-index:-1;pointer-events:none;opacity:.6;
+background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='1000' x2='1600' y2='0' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='0'/%3E%3Cstop offset='.28' stop-color='%23dfbd74' stop-opacity='.38'/%3E%3Cstop offset='.5' stop-color='%23f8ecc6' stop-opacity='.85'/%3E%3Cstop offset='.72' stop-color='%23c9a45c' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1600' y2='1000' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23c9a45c' stop-opacity='0'/%3E%3Cstop offset='.28' stop-color='%23dfbd74' stop-opacity='.38'/%3E%3Cstop offset='.5' stop-color='%23f8ecc6' stop-opacity='.85'/%3E%3Cstop offset='.72' stop-color='%23c9a45c' stop-opacity='.32'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-60 150 C260 40 560 260 900 150 C1180 60 1380 190 1660 110' stroke='url(%23a)' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M-60 178 C280 66 580 288 910 176 C1186 88 1386 216 1660 140' stroke='url(%23a)' stroke-width='6' opacity='.14'/%3E%3Cpath d='M-60 840 C300 700 520 960 860 800 C1150 670 1330 880 1660 700' stroke='url(%23b)' stroke-width='1.4' stroke-linecap='round'/%3E%3Cpath d='M-60 868 C320 728 540 988 870 828 C1156 698 1336 906 1660 728' stroke='url(%23b)' stroke-width='6' opacity='.14'/%3E%3Cpath d='M1240 -40 C1330 220 1160 420 1320 640 C1430 800 1560 820 1620 1040' stroke='url(%23b)' stroke-width='1.1' opacity='.7'/%3E%3C/svg%3E") center/cover no-repeat;
+animation:silk-a 26s ease-in-out infinite alternate}
+@keyframes silk-a{0%{transform:translate3d(-2.2%,1.4%,0) rotate(-.7deg) scale(1.03);opacity:.46}100%{transform:translate3d(2.2%,-1.6%,0) rotate(.7deg) scale(1.08);opacity:.7}}
+@keyframes silk-b{0%{transform:translate3d(2%,1.1%,0) rotate(.6deg) scale(1.05);opacity:.4}100%{transform:translate3d(-2%,-1.2%,0) rotate(-.6deg) scale(1.02);opacity:.6}}
+@media (prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+body{background:transparent;color:var(--ivory);font-family:var(--serif);line-height:1.9;font-size:17.5px}
+::selection{background:rgba(201,164,92,.35)}a{color:var(--gold2);text-decoration:none}a:hover{color:#fff}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}section{padding:56px 0 20px}
+.sec-head{text-align:center;margin-bottom:34px}.sec-head .no{color:var(--gold);font-size:15.5px;letter-spacing:.5em;text-indent:.5em}
+.sec-head h2{font-size:26px;font-weight:600;letter-spacing:.12em;margin:8px 0 6px}.sec-head .sub{color:var(--muted);font-size:16.5px}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;margin:14px auto 0;width:280px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line2))}
+.rule::after{background:linear-gradient(90deg,var(--line2),transparent)}.rule .diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.tip-note{background:rgba(201,164,92,.06);border-left:2px solid var(--gold-dim);padding:10px 16px;font-size:16.5px;color:var(--muted);border-radius:0 6px 6px 0;margin:18px 0}
+details.fold{border:1px solid var(--line);border-radius:8px;background:var(--ink2);margin-top:10px}
+details.fold summary{cursor:pointer;padding:11px 16px;font-size:16.5px;color:var(--gold2);list-style:none;display:flex;align-items:center;gap:8px}
+details.fold summary::before{content:"◈";font-size:14.5px;color:var(--gold-dim)}details.fold summary:hover{color:#fff}
+details.fold .body{padding:4px 18px 16px;color:var(--muted);font-size:16.5px;border-top:1px dashed var(--line)}
+details.fold .body p{margin:8px 0}details.fold .body b{color:var(--ivory);font-weight:600}
+.hero{position:relative;text-align:center;padding:92px 20px 60px;overflow:hidden;
+background:radial-gradient(1100px 460px at 50% -80px,rgba(201,164,92,.10),transparent 60%),radial-gradient(760px 380px at 12% 22%,rgba(154,143,208,.07),transparent 60%)}
+.hero .stars{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold2);opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12}50%{opacity:.7}}
+.hero .ornament{color:var(--gold);font-size:19px;letter-spacing:.55em;text-indent:.55em;margin-bottom:20px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);font-weight:700;letter-spacing:.16em}.hero h1 span{color:var(--gold2)}
+.hero .meta{margin-top:14px;color:var(--muted);font-size:16.5px;letter-spacing:.18em}
+.hero .lead{max-width:640px;margin:24px auto 0;color:var(--muted);font-size:17px}.hero .lead b{color:var(--ivory);font-weight:600}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero .cta a{padding:11px 26px;border:1px solid var(--line2);border-radius:999px;font-size:16.5px;color:var(--gold2);letter-spacing:.1em;transition:.25s}
+.hero .cta a.primary{background:linear-gradient(135deg,rgba(201,164,92,.20),rgba(201,164,92,.08));border-color:var(--gold)}
+.hero .cta a:hover{color:#fff;border-color:var(--gold);transform:translateY(-1px)}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;max-width:760px;margin:0 auto}
+.tchip{border:1px solid var(--line);border-radius:10px;background:var(--ink2);padding:10px 6px;text-align:center;cursor:pointer;transition:.2s}
+.tchip .tn{font-size:16.5px;color:var(--ivory)}.tchip .tt{font-size:14.5px;color:var(--faint)}
+.tchip:hover,.tchip.hot{border-color:var(--gold);background:var(--ink3)}
+.dlg{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.qa{border:1px solid var(--line);border-radius:14px;background:var(--ink2);overflow:hidden}
+.qa .qa-head{display:flex;align-items:baseline;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.qa .qa-head .qn{font-size:15px;color:var(--gold)}
+.qa .qa-head .qnm{font-size:18.5px;color:var(--gold2);font-weight:600}
+.qa .qa-head .qth{font-size:15.5px;color:var(--muted)}
+.qa .bubble{padding:14px 22px}
+.qa .who{font-size:15px;letter-spacing:.25em;color:var(--faint);margin-bottom:4px}
+.qa .q-text{font-size:16.5px;color:var(--ivory);line-height:2}
+.qa .a-block{background:rgba(201,164,92,.05);border-top:1px dashed var(--line)}
+.qa .a-verse{font-size:18px;color:var(--gold2);letter-spacing:.08em;line-height:2.2}
+.qa .a-note{margin-top:8px;font-size:15.5px;color:var(--muted)}
+.qa.dim{display:none}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);font-size:15.5px;text-align:center}footer p{margin:6px 0}
+.topnav{position:fixed;right:18px;bottom:18px;z-index:50}.topnav a{width:38px;height:38px;border-radius:50%;background:var(--ink2);border:1px solid var(--line2);color:var(--gold2);display:flex;align-items:center;justify-content:center;transition:.2s}.topnav a:hover{color:#fff;border-color:var(--gold)}
+
+/* ---------- 侧边导航（跨页） ---------- */
+.sidenav{position:fixed;left:0;top:0;bottom:0;width:228px;z-index:60;background:linear-gradient(180deg,var(--ink2),var(--ink) 70%);border-right:1px solid var(--line);padding:22px 14px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.sidenav::-webkit-scrollbar{width:4px}
+.sidenav::-webkit-scrollbar-thumb{background:var(--line2);border-radius:2px}
+.sn-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 16px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.sn-brand .sn-mark{width:34px;height:34px;border:1px solid var(--gold-dim);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:17.5px;flex-shrink:0}
+.sn-brand b{display:block;font-size:17.5px;letter-spacing:.18em;color:var(--ivory);font-weight:600}
+.sn-brand small{display:block;font-size:13.5px;letter-spacing:.22em;color:var(--faint);margin-top:1px}
+.sn-sub{font-size:13.5px;letter-spacing:.3em;color:var(--gold-dim);padding:16px 8px 6px}
+.sn-item{display:flex;align-items:center;gap:9px;padding:6px 9px;border-radius:6px;font-size:15.5px;color:var(--muted);border-left:2px solid transparent;line-height:1.6;transition:.18s}
+.sn-item:hover{color:var(--ivory);background:rgba(201,164,92,.06)}
+.sn-item.on{color:var(--gold2);background:rgba(201,164,92,.09);border-left-color:var(--gold)}
+.sn-glyph{font-size:15px;color:var(--gold-dim);flex-shrink:0;width:14px;text-align:center}
+.sn-item:hover .sn-glyph,.sn-item.on .sn-glyph{color:var(--gold2)}
+.sn-foot{margin-top:auto;padding:16px 8px 0;font-size:13.5px;color:var(--faint);letter-spacing:.08em;line-height:1.8;border-top:1px solid var(--line)}
+/* 一级页面 + 二级小节 */
+.sn-group{display:flex;flex-direction:column}
+.sn-ghead{display:flex;align-items:center;gap:2px}
+.sn-glink{flex:1;display:flex;align-items:center;gap:9px;min-width:0;padding:7px 9px;border-radius:6px;border-left:2px solid transparent;color:var(--ivory);font-size:15.5px;letter-spacing:.08em;line-height:1.6;transition:.18s}
+.sn-glink:hover{background:rgba(201,164,92,.07);color:var(--gold2)}
+.sn-glink .sn-gt{letter-spacing:.14em}
+.sn-caret{flex-shrink:0;width:26px;height:26px;margin-right:2px;border:0;border-radius:50%;background:none;color:var(--gold-dim);font-size:12.5px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .22s}
+.sn-caret:hover{color:var(--gold2);background:rgba(201,164,92,.1)}
+.sn-group.open>.sn-ghead .sn-caret{transform:rotate(180deg);color:var(--gold)}
+.sn-group.on>.sn-ghead .sn-glink{color:var(--gold2);border-left-color:var(--gold);background:rgba(201,164,92,.09)}
+.sn-children{display:none;flex-direction:column;gap:1px;margin:3px 0 5px 10px;padding-left:9px;border-left:1px solid var(--line)}
+.sn-group.open>.sn-children{display:flex}
+.sn-toggle{display:none;position:fixed;left:12px;top:12px;z-index:75;width:42px;height:42px;border-radius:50%;background:var(--ink2);border:1px solid var(--line2);color:var(--gold2);font-size:18.5px;cursor:pointer;align-items:center;justify-content:center;transition:.2s}
+.sn-toggle:hover{border-color:var(--gold);color:#fff}
+.sn-mask{display:none;position:fixed;inset:0;z-index:55;background:rgba(5,8,15,.62)}
+@media(min-width:1100px){body{padding-left:228px}.sn-mask{display:none!important}}
+@media(max-width:1099px){
+  .sidenav{width:min(78vw,260px);transform:translateX(-102%);transition:transform .28s ease;box-shadow:14px 0 40px rgba(0,0,0,.45);padding-top:64px}
+  .sidenav.open{transform:none}
+  .sn-toggle{display:flex}
+  .sn-mask.open{display:block}
+  body.nav-open{overflow:hidden}
+}
+
+/* ---------- 专题学习页快捷条 ---------- */
+.pagebar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:22px}
+.pagebar .pb-label{font-size:14.5px;letter-spacing:.28em;color:var(--faint);margin-right:4px}
+.pagebar a{font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 13px;line-height:1.7;transition:.2s;white-space:nowrap}
+.pagebar a:hover{color:var(--ivory);border-color:var(--line2)}
+.pagebar a.on{color:var(--gold2);border-color:var(--gold);background:rgba(201,164,92,.10)}
+@media(max-width:760px){.pagebar .pb-label{display:none}.pagebar{gap:6px;margin-top:16px}.pagebar a{font-size:15px;padding:4px 11px}}
+</style>
+</head>
+<body id="top">
+<button class="sn-toggle" id="snToggle" aria-label="打开侧边导航" aria-expanded="false">☰</button>
+<div class="sn-mask" id="snMask"></div>
+<aside class="sidenav" id="sideNav" aria-label="全页导航">
+  <div class="sn-brand"><span class="sn-mark">華</span><div><b>华严</b><small>全经地图</small></div></div>
+  <div class="sn-group" data-page="index">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="../index.html"><span class="sn-glyph">圖</span><span class="sn-gt">全经地图</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「全经地图」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="../index.html"><span class="sn-no">1</span>卷首</a>
+      <a class="sn-item" href="../index.html#intro"><span class="sn-no">2</span>先看一眼地图</a>
+      <a class="sn-item" href="../index.html#hui"><span class="sn-no">3</span>九会升处</a>
+      <a class="sn-item" href="../index.html#stages"><span class="sn-no">4</span>位阶梯</a>
+      <a class="sn-item" href="../index.html#map"><span class="sn-no">5</span>八十卷全景</a>
+      <a class="sn-item" href="../index.html#modes"><span class="sn-no">6</span>四种读法</a>
+      <a class="sn-item" href="../index.html#routes"><span class="sn-no">7</span>从哪里开始读</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="jingxing">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="jingxing.html"><span class="sn-glyph">願</span><span class="sn-gt">净行品一百四十一愿</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「净行品一百四十一愿」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="jingxing.html#ask"><span class="sn-no">1</span>一百一十问，四字答</a>
+      <a class="sn-item" href="jingxing.html#anatomy"><span class="sn-no">2</span>一愿的解剖</a>
+      <a class="sn-item" href="jingxing.html#wishes"><span class="sn-no">3</span>一百四十一愿全文</a>
+      <a class="sn-item" href="jingxing.html#more"><span class="sn-no">4</span>接着读什么</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="shancai">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="shancai.html"><span class="sn-glyph">參</span><span class="sn-gt">善财五十三参</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「善财五十三参」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="shancai.html#before"><span class="sn-no">1</span>旅程开始之前</a>
+      <a class="sn-item" href="shancai.html#pattern"><span class="sn-no">2</span>五步模板</a>
+      <a class="sn-item" href="shancai.html#journey"><span class="sn-no">3</span>旅程图</a>
+      <a class="sn-item" href="shancai.html#stories"><span class="sn-no">4</span>本生套盒</a>
+      <a class="sn-item" href="shancai.html#colophon"><span class="sn-no">5</span>版本说明</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="shengzhong">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="shengzhong.html"><span class="sn-glyph">衆</span><span class="sn-gt">世主妙严圣众</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「世主妙严圣众」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="shengzhong.html#howto"><span class="sn-no">1</span>名录体读法</a>
+      <a class="sn-item" href="shengzhong.html#list"><span class="sn-no">2</span>圣众名录四十类</a>
+      <a class="sn-item" href="shengzhong.html#next"><span class="sn-no">3</span>读卷一，然后呢</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="huazang">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="huazang.html"><span class="sn-glyph">藏</span><span class="sn-gt">华藏世界地图</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「华藏世界地图」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="huazang.html#core"><span class="sn-no">1</span>从风轮说起</a>
+      <a class="sn-item" href="huazang.html#stack"><span class="sn-no">2</span>二十重世界</a>
+      <a class="sn-item" href="huazang.html#seas"><span class="sn-no">3</span>十方海网</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="jieti">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="jieti.html"><span class="sn-glyph">階</span><span class="sn-gt">菩萨道阶梯</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「菩萨道阶梯」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="jieti.html#template"><span class="sn-no">1</span>六步模板</a>
+      <a class="sn-item" href="jieti.html#ladder"><span class="sn-no">2</span>四十阶全景</a>
+      <a class="sn-item" href="jieti.html#same"><span class="sn-no">3</span>同构的卷怎么读</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="shidi">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="shidi.html"><span class="sn-glyph">地</span><span class="sn-gt">十地品精读</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「十地品精读」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="shidi.html#drama"><span class="sn-no">1</span>三请三默</a>
+      <a class="sn-item" href="shidi.html#ten"><span class="sn-no">2</span>十地精读</a>
+      <a class="sn-item" href="shidi.html#close"><span class="sn-no">3</span>三重譬喻收束</a>
+    </div>
+  </div>
+  <div class="sn-group open on" data-page="wenming">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="wenming.html"><span class="sn-glyph">問</span><span class="sn-gt">问明品九问</span></a>
+      <button class="sn-caret" type="button" aria-expanded="true" aria-label="展开「问明品九问」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="#nine"><span class="sn-no">1</span>九问总览</a>
+      <a class="sn-item" href="#dialogue"><span class="sn-no">2</span>九番问答</a>
+    </div>
+  </div>
+  <div class="sn-group" data-page="chuxian">
+    <div class="sn-ghead">
+      <a class="sn-glink" href="chuxian.html"><span class="sn-glyph">現</span><span class="sn-gt">如来出现喻林</span></a>
+      <button class="sn-caret" type="button" aria-expanded="false" aria-label="展开「如来出现喻林」的小节">▾</button>
+    </div>
+    <div class="sn-children">
+      <a class="sn-item" href="chuxian.html#how"><span class="sn-no">1</span>怎样问，怎样答</a>
+      <a class="sn-item" href="chuxian.html#forest"><span class="sn-no">2</span>四十喻喻林</a>
+      <a class="sn-item" href="chuxian.html#spotlight"><span class="sn-no">3</span>微尘内的经卷</a>
+      <a class="sn-item" href="chuxian.html#five"><span class="sn-no">4</span>五重问答收束</a>
+    </div>
+  </div>
+  <div class="sn-foot">八十卷 · 七处九会<br>当前：问明品</div>
+</aside>
+
+<div class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="ornament">❖ 菩 薩 問 明 ❖</div>
+  <h1>问明品<span>文殊九问</span></h1>
+  <div class="meta">卷第十三 · 普光明殿第二会 · 华严哲学的入口</div>
+  <p class="lead">文殊师利向九位菩萨连环发问，每一问都是同一个问题的变奏：<br>
+  <b>「一」与「多」如何相即？</b>心性是一，何以万象差别？佛悟唯一法，何以说无量法门？<br>
+  九个答案合起来，就是华严世界观的九个入口。</p>
+  <div class="cta">
+    <a class="primary" href="#dialogue">进入对话</a>
+    <a href="../index.html">← 全经地图</a>
+  </div>
+  <div class="pagebar" aria-label="专题学习页"><span class="pb-label">专题学习页</span><a href="jingxing.html">净行品</a><a href="shancai.html">五十三参</a><a href="shengzhong.html">世主妙严</a><a href="huazang.html">华藏世界</a><a href="jieti.html">菩萨道阶梯</a><a href="shidi.html">十地品</a><a class="on" href="wenming.html" aria-current="page">问明品</a><a href="chuxian.html">如来出现</a></div>
+</div>
+
+<section id="nine">
+  <div class="wrap">
+    <div class="sec-head"><div class="no">壹</div><h2>九问总览</h2>
+      <div class="sub">点击任一问，直达那场问答 · 问主题词为编者所加</div><div class="rule"><i class="diamond"></i></div></div>
+    <div class="themes" id="themes"></div>
+    <div class="tip-note">品名「问明」：<b>「问」，能问的是文殊之智；「明」，所显的是法界之明</b>。
+    这一品与〈净行品〉同会相邻：净行品讲「怎样用心」，问明品讲「为何如此用心的道理」——行与解互为表里。</div>
+  </div>
+</section>
+
+<section id="dialogue">
+  <div class="wrap">
+    <div class="sec-head"><div class="no">贰</div><h2>九番问答 · 对话剧场</h2>
+      <div class="sub">问与答的偈句均录自卷十三原文（有节略）</div><div class="rule"><i class="diamond"></i></div></div>
+    <div class="dlg" id="dlg"></div>
+    <details class="fold"><summary>「各各不相知」到底在说什么？ · 觉首之答的读法</summary>
+      <div class="body">
+        <p>文殊第一问最锐利：心性既是「一」，为何呈现出善恶、苦乐、妍丑种种差别？觉首的回答是全品的名句：<b>「诸法无作用，亦无有体性，是故彼一切，各各不相知。」</b>随后连用四个譬喻——河水奔流前后不相知、大火猛焰各不相知、长风鼓物不相知、地界展转相依不相知。</p>
+        <p>这不是说万法不存在，而是说<b>万法没有一个自性的「作者」在背后推动</b>：河水念念前灭后生而波流不断，诸法亦然——<b>不相应而相续，不相知而宛然</b>。差别宛然（不坏俗谛），而无一物自此（即真谛），这正是后来华严宗「缘起相由、事事无碍」的源头。</p>
+        <p>读这一品的诀窍：把九问读成同一问（一与多），把九答读成同一答（缘起故，一多相即）——结构立刻从「九段难文」变成「一场合奏」。</p>
+      </div>
+    </details>
+    <details class="fold"><summary>九问的排列：从法体、业用、修行到教化</summary>
+      <div class="body">
+        <p><b>前四问立理</b>：觉首问缘起（心性是一，云何差别），财首问如来如何随宜现身，宝首问业报，德首问一多法门。先立「诸法无自性而缘起」，再问佛如何应现、业如何相续、法门如何不二。</p>
+        <p><b>中三问转向修行</b>：目首问福田平等，勤首问断惑为何迟速，法首问闻法之后是否必须修行。从「理」落到「行」，问的是凡夫当下能不能修、为什么修得慢。</p>
+        <p><b>后二问转向教化</b>：智首问法门先后，贤首问佛土差别。佛说法为何有先后、国土为何有净秽。九问合起来，是一条「法体 → 业用 → 修行 → 教化」的展开；每一答都归到缘起无自性、一多相即。</p>
+        <p>这是编者的一种读法，不是经文的原始分段。真正读时，把九问答当作一场连续对话——前后提问在互相补足。</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p style="font-size:16.5px;color:var(--gold2)">一即是多，多即是一</p>
+    <p><a href="../index.html">← 全经地图</a> · <a href="jingxing.html">净行品（同会相邻）</a> · <a href="jieti.html">菩萨道阶梯</a></p>
+    <p>依据《大方广佛华严经》卷第十三〈菩萨问明品〉原文编制；问答均核对自经文，答偈有节略。</p>
+  </div>
+</footer>
+<div class="topnav"><a href="#top" title="回到顶部">↑</a></div>
+<script>
+const DATA = __DATA__;
+(()=>{const s=document.getElementById("stars");for(let i=0;i<40;i++){const d=document.createElement("i");
+d.style.left=Math.random()*100+"%";d.style.top=Math.random()*100+"%";d.style.animationDelay=(Math.random()*4)+"s";s.appendChild(d);}})();
+const themes=document.getElementById("themes"), dlg=document.getElementById("dlg");
+DATA.pairs.forEach((p,i)=>{
+  const tc=document.createElement("div");tc.className="tchip";tc.dataset.i=i;
+  tc.innerHTML=`<div class="tn">${p.name}</div><div class="tt">${p.theme}</div>`;
+  tc.addEventListener("click",()=>{document.getElementById("qa-"+i).scrollIntoView({behavior:"smooth",block:"center"});
+    document.querySelectorAll(".tchip").forEach(x=>x.classList.remove("hot"));tc.classList.add("hot");});
+  themes.appendChild(tc);
+  const qa=document.createElement("div");qa.className="qa";qa.id="qa-"+i;
+  qa.innerHTML=`
+   <div class="qa-head"><span class="qn">第${i+1}问</span><span class="qnm">${p.name}菩萨</span><span class="qth">${p.theme}</span></div>
+   <div class="bubble"><div class="who">文殊师利 问</div><div class="q-text">「佛子！${p.q}」</div></div>
+   <div class="bubble a-block"><div class="who">${p.name}菩萨 以颂答</div>
+     <div class="a-verse">${p.a}</div>
+     <div class="a-note">◆ ${p.note}</div></div>`;
+  dlg.appendChild(qa);
+});
+
+/* 侧边导航：一级页面的小节展开收起 */
+document.querySelectorAll(".sn-caret").forEach(c=>{
+  c.addEventListener("click",()=>{
+    const g=c.closest(".sn-group"), open=g.classList.toggle("open");
+    c.setAttribute("aria-expanded",open?"true":"false");
+  });
+});
+/* 侧边导航：移动端抽屉 */
+(()=>{
+  const nav=document.getElementById("sideNav"), mask=document.getElementById("snMask"), toggle=document.getElementById("snToggle");
+  if(!nav||!mask||!toggle) return;
+  function setOpen(open){
+    nav.classList.toggle("open",open);
+    mask.classList.toggle("open",open);
+    document.body.classList.toggle("nav-open",open);
+    toggle.setAttribute("aria-expanded",open?"true":"false");
+  }
+  toggle.addEventListener("click",()=>setOpen(!nav.classList.contains("open")));
+  mask.addEventListener("click",()=>setOpen(false));
+  nav.addEventListener("click",e=>{ if(e.target.closest("a")) setOpen(false); });
+  addEventListener("keydown",e=>{ if(e.key==="Escape") setOpen(false); });
+})();
+</script>
+</body>
+</html>
